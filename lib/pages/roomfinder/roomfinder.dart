@@ -1,5 +1,6 @@
 import 'package:easy_search_bar_2/easy_search_bar_2.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:http/http.dart';
 import 'package:http/retry.dart';
@@ -99,14 +100,31 @@ class _RoomFinderPagePageState extends State<RoomFinderPage>
         ),
         MarkerLayer(markers: markers),
         PolygonLayer(polygons: polygons),
-        RichAttributionWidget(
-          attributions: [
-            TextSourceAttribution(
-              'OpenStreetMap contributors',
-              onTap: () async =>
-                  launchUri(Uri.https('openstreetmap.org', '/copyright')),
+        SafeArea(
+          child: ExpandableAttributionLayer(
+            initialExpansionDuration: const Duration(seconds: 5),
+            expandedBuilder: (context) => Text.rich(
+              maxLines: 1,
+              softWrap: false,
+              TextSpan(
+                children: [
+                  const TextSpan(text: '© '),
+                  TextSpan(
+                    text: 'OpenStreetMap',
+                    style: TextStyle(
+                      decoration: TextDecoration.underline,
+                      decorationColor: DefaultTextStyle.of(context).style.color,
+                    ),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () async => launchUri(
+                        Uri.https('openstreetmap.org', '/copyright'),
+                      ),
+                  ),
+                  const TextSpan(text: ' contributors'),
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ],
     ),
