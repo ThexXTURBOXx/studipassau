@@ -32,13 +32,11 @@ Future main() async {
 
   await installRootCertificates();
 
-  final debugOptions = Catcher2Options(SilentReportMode(), [
-    consoleHandler,
-  ], localizationOptions: catcherLocalizations);
+  final debugOptions = Catcher2Options(SilentReportMode(), [consoleHandler]);
   final releaseOptions = Catcher2Options(DialogReportMode(), [
     sentryHandler,
     consoleHandler,
-  ], localizationOptions: catcherLocalizations);
+  ]);
 
   await migrateLegacySharedPreferencesToSharedPreferencesAsyncIfNecessary(
     legacySharedPreferencesInstance: await SharedPreferences.getInstance(),
@@ -136,6 +134,7 @@ class _StudiPassauAppState extends State<StudiPassauApp> {
       localizationsDelegates:
           const <LocalizationsDelegate<dynamic>>[
             S.delegate,
+            Catcher2LocalizationDelegate(),
             TimetableLocalizationsDelegate(
               setIntlLocale: false,
               fallbackLocale: Locale('en', 'US'),

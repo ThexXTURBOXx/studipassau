@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:black_hole_flutter/black_hole_flutter.dart';
 import 'package:catcher_2/catcher_2.dart';
+import 'package:catcher_2_sentry/catcher_2_sentry.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart';
@@ -155,10 +156,6 @@ final sentryHandler = SentryHandler(
   SentryClient(SentryFlutterOptions()..dsn = Env.sentryDsn),
 );
 final consoleHandler = ConsoleHandler(enableCustomParameters: true);
-final catcherLocalizations = [
-  LocalizationOptions.buildDefaultEnglishOptions(),
-  LocalizationOptions.buildDefaultGermanOptions(),
-];
 
 String targetRoute = routeSchedule;
 

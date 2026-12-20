@@ -15,7 +15,8 @@ environment:
 dependencies:
   black_hole_flutter: ^2.0.0
   cached_network_image: ^4.0.0
-  catcher_2: ^3.0.0-alpha.0
+  catcher_2: ^4.0.0-alpha.0
+  catcher_2_sentry: ^1.0.0-alpha.0
   collection: ^1.15.0
   dart_date: ^1.1.0
   device_info_plus: ^13.0.0
@@ -33,7 +34,7 @@ dependencies:
   flutter_native_splash: ^2.0.1+1
   flutter_secure_storage: ^11.0.0
   flutter_sticky_header: ^0.11.0
-  flutter_widget_from_html_core: ^0.17.0
+  flutter_widget_from_html_core: ^0.18.0
   freezed_annotation: ^3.1.0
   fwfh_url_launcher: ^0.16.0
   http: ^1.0.0
@@ -41,7 +42,7 @@ dependencies:
   json_annotation: ^4.12.0
   latlong2: '>=0.9.0 <1.0.0'
   material_ui: ^1.1.1
-  oauth2_client: ^5.0.0-alpha.1
+  oauth2_client: ^5.0.0
   open_file: ^4.0.0
   openmensa: ^3.0.0
   package_info_plus: ^10.0.0
@@ -52,7 +53,7 @@ dependencies:
   sentry_flutter: ^10.0.0
   share_plus: ^13.0.0
   shared_preferences: ^2.0.15
-  sn_progress_dialog: ^2.0.0
+  sn_progress_dialog: ^3.0.0
   sprintf: ^7.0.0
   string_similarity: ^2.0.0
   studip: ^3.1.0
@@ -70,18 +71,18 @@ dev_dependencies:
   json_serializable: ^6.13.0
 
 dependency_overrides:
-  fluttertoast:
-    git:
-      url: https://github.com/ponnamkarthik/FlutterToast.git
-      ref: 04481c8801b9729ca4edd05e044c34a13f772cf1
   pref:
     git:
       url: https://github.com/ThexXTURBOXx/flutter_pref.git
       path: pref
-  sn_progress_dialog:
+  share_plus:
     git:
-      url: https://github.com/ThexXTURBOXx/Flutter-Progress-Dialog.git
-      ref: master
+      url: https://github.com/ThexXTURBOXx/plus_plugins.git
+      path: packages/share_plus/share_plus
+  share_plus_platform_interface:
+    git:
+      url: https://github.com/ThexXTURBOXx/plus_plugins.git
+      path: packages/share_plus/share_plus_platform_interface
   timetable:
     git:
       url: https://github.com/ThexXTURBOXx/timetable.git
