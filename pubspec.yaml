@@ -9,8 +9,8 @@ publish_to: 'none'
 version: 2.2.1+221
 
 environment:
-  flutter: ^3.50.0
-  sdk: ^3.14.0
+  flutter: ^3.50.3
+  sdk: ^3.14.3
 
 dependencies:
   black_hole_flutter: ^2.0.0
