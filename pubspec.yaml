@@ -6,7 +6,7 @@ issue_tracker: https://github.com/ThexXTURBOXx/studipassau/issues
 
 publish_to: 'none'
 
-version: 2.2.1+221
+version: 2.2.2+222
 
 environment:
   flutter: ^3.50.3
